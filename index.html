@@ -45,12 +45,15 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margi
 <div id="content">
 <header><div class="kicker">國中國文 A++</div><h1>國中國文重點整理</h1>
 <p class="lede">字音字形、成語、文法修辭、文言文、韻文，依教育部 108 課綱整理，<strong>康軒、南一、翰林三版通用</strong>。★ 標記是會考常考重點，讀完重點再做總複習，目標 A++。</p></header>
-<nav><a href="index.html" class="on">首頁</a><a href="chinese.html">國文重點</a><a href="classical.html">常考文言文</a><a href="reading.html">閱讀測驗練習</a><a href="chinese-exam.html">國文總複習</a></nav>
+<nav><a href="index.html" class="on">首頁</a><a href="chinese.html">國文重點</a><a href="classical.html">常考文言文</a><a href="prose.html">課內白話名篇</a><a href="reading.html">閱讀測驗練習</a><a href="writing.html">寫作素材</a><a href="flashcards.html">字音字形閃卡</a><a href="chinese-exam.html">國文總複習</a></nav>
 
 <div class="entry-grid">
 <a class="entry" href="chinese.html"><strong>國文重點</strong><small>字音字形・成語・文法修辭・文言文・韻文</small></a>
 <a class="entry" href="classical.html"><strong>常考文言文</strong><small>12 篇必讀原文・白話翻譯・常考字詞</small></a>
+<a class="entry" href="prose.html"><strong>課內白話名篇</strong><small>12 篇名篇・主旨・手法・常考重點</small></a>
 <a class="entry" href="reading.html"><strong>閱讀測驗練習</strong><small>9 組原創題・答案解析先作答再看</small></a>
+<a class="entry" href="writing.html"><strong>寫作素材</strong><small>六級分結構・素材庫・範文拆解</small></a>
+<a class="entry" href="flashcards.html"><strong>字音字形閃卡</strong><small>90 張自測卡・點卡片翻面對答案</small></a>
 <a class="entry" href="chinese-exam.html"><strong>國文總複習</strong><small>閱讀技巧、寫作六級分、題型與衝刺</small></a>
 </div>
 
@@ -63,6 +66,66 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margi
 </ul>
 <div class="tip">三個版本的課本章節順序不同，但核心內容都照 108 課綱。這份整理照課綱主題編排，不管學校用哪一版都能對照複習。</div>
 </div>
+
+<div class="card" id="progress"><h2>複習進度勾選表</h2>
+<p class="lede">讀完一項就勾起來，進度會存在這台裝置的瀏覽器裡，下次打開還在。</p>
+<div class="prog-bar"><div id="prog-fill"></div></div>
+<p id="prog-text" class="lede"></p>
+<div class="prog-list">
+<label class="prog-item"><input type="checkbox" data-k="chinese-1"> 國文重點：字音字形、成語</label>
+<label class="prog-item"><input type="checkbox" data-k="chinese-2"> 國文重點：文法與修辭</label>
+<label class="prog-item"><input type="checkbox" data-k="chinese-3"> 國文重點：文言文、韻文、國學常識</label>
+<label class="prog-item"><input type="checkbox" data-k="classical-1"> 常考文言文：前 6 篇（論語選～木蘭詩）</label>
+<label class="prog-item"><input type="checkbox" data-k="classical-2"> 常考文言文：後 6 篇（桃花源記～醉翁亭記）</label>
+<label class="prog-item"><input type="checkbox" data-k="classical-3"> 課外文言怎麼讀</label>
+<label class="prog-item"><input type="checkbox" data-k="prose-1"> 課內白話名篇：12 篇主旨手法</label>
+<label class="prog-item"><input type="checkbox" data-k="reading-1"> 閱讀測驗練習：9 組做完並訂正</label>
+<label class="prog-item"><input type="checkbox" data-k="writing-1"> 寫作：六級分結構＋審題步驟</label>
+<label class="prog-item"><input type="checkbox" data-k="writing-2"> 寫作：素材庫想好自己的故事</label>
+<label class="prog-item"><input type="checkbox" data-k="writing-3"> 寫作：限時練習至少 2 題</label>
+<label class="prog-item"><input type="checkbox" data-k="flash-1"> 閃卡自測：字音 30 張</label>
+<label class="prog-item"><input type="checkbox" data-k="flash-2"> 閃卡自測：字形 30 張</label>
+<label class="prog-item"><input type="checkbox" data-k="flash-3"> 閃卡自測：成語 30 張</label>
+<label class="prog-item"><input type="checkbox" data-k="exam-1"> 國文總複習：題型拆解＋衝刺計畫</label>
+</div>
+</div>
+<style>
+.prog-bar{height:14px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+#prog-fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s}
+.prog-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:10px}
+@media(max-width:560px){.prog-list{grid-template-columns:1fr}}
+.prog-item{display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:10px}
+.prog-item:hover{background:var(--soft)}
+.prog-item input{width:19px;height:19px;margin-top:4px;accent-color:var(--accent);flex:none}
+.prog-item.done{color:#7a6f60;text-decoration:line-through}
+</style>
+<script>
+(function(){
+  var KEY='cs_progress';
+  var saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ saved={}; }
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('#progress input[type=checkbox]'));
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b){
+      b.checked=!!saved[b.getAttribute('data-k')];
+      b.closest('.prog-item').classList.toggle('done', b.checked);
+      if(b.checked) done++;
+    });
+    var pct=boxes.length?Math.round(done/boxes.length*100):0;
+    document.getElementById('prog-fill').style.width=pct+'%';
+    document.getElementById('prog-text').textContent='已完成 '+done+' / '+boxes.length+' 項（'+pct+'%）'+(pct===100?'，全部完成，太厲害了！':'');
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      saved[b.getAttribute('data-k')]=b.checked;
+      try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
+      refresh();
+    });
+  });
+  refresh();
+})();
+</script>
 <footer>國中國文重點整理・依 108 課綱，三版通用</footer>
 </div>
 </div>
